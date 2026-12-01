@@ -50,7 +50,7 @@ Out of the box the audit reports:
 | TC-CHAT-004 is marked automated, but no test exists | The test plan claims coverage the code does not have |
 | REQ-CHAT-007 (critical, privacy) has no automated test | Only a manual check guards media deletion |
 
-Ask the agent: *"Use requirement-to-tests on REQ-CHAT-005."* It proposes cases and waits for approval. Once approved, it writes the test case files and tests, runs them, and re-runs the audit. The gap is gone, and the report tells you to remove it from the baseline. [docs/demo-script.md](docs/demo-script.md) has a 3-minute walkthrough, and [docs/run-all-skills.md](docs/run-all-skills.md) walks through all five skills with sample inputs in `demo/inputs/` and `demo/changes/`.
+Ask the agent: *"Use requirement-to-tests on REQ-CHAT-005."* It proposes cases and waits for approval. Once approved, it writes the test case files and tests, runs them, and re-runs the audit. The gap is gone, and the report tells you to remove it from the baseline. [docs/run-all-skills.md](docs/run-all-skills.md) walks through all five skills with sample inputs in `demo/inputs/` and `demo/changes/`.
 
 Reset the demo with `git checkout -- demo && git clean -fd demo`.
 
@@ -93,7 +93,7 @@ skills/<name>/SKILL.md     one folder per skill (plus scripts/ when a skill need
 rules/qe-guardrails.mdc    shared guardrails, always on
 demo/                      fictional requirements, test cases, code and tests
 test/                      tests for the audit script
-docs/demo-script.md        3-minute demo walkthrough
+docs/run-all-skills.md     step-by-step guide to all five skills
 setup.sh, setup.ps1        link skills and rules into Cursor / Claude Code
 .github/workflows/ci.yml   tests + traceability gate on every push and pull request
 ```

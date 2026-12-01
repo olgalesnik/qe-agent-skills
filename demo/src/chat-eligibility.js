@@ -19,10 +19,18 @@ export function bracketIndex(age) {
 
 export const bracketFor = (age) => BRACKETS[bracketIndex(age)].id;
 
+/** Plain-language labels for the reason codes `canChat` returns. */
+export const REASON_TEXT = {
+  ok: 'Chat is allowed',
+  'age-check-required': 'An age check is required first',
+  'parental-consent-required': 'A parent has to allow chat',
+  'brackets-not-adjacent': 'These ages are too far apart to chat',
+};
+
 /**
  * Can `sender` send a chat message to `receiver` right now?
  * A user is { ageChecked: boolean, age: number, parentalConsent?: boolean }.
- * Returns { allowed: boolean, reason: string }.
+ * Returns { allowed: boolean, reason: string }. `REASON_TEXT` has a sentence for each reason.
  */
 export function canChat(sender, receiver) {
   for (const user of [sender, receiver]) {

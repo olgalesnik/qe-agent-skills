@@ -151,7 +151,7 @@ This is the same path as Figure 2, as commands. Reset first with `git checkout -
 | `package.json` | `npm test`, `npm run audit`, `npm run audit:gate`. |
 | `.github/workflows/ci.yml` | On push and pull request: tests, then the gate, then the report artifact. |
 
-Install the skills with `setup.ps1` on Windows, or `setup.sh` on macOS, Linux, and Git Bash. The links point at this repo, so a later pull delivers updates. A three-minute walkthrough of the demo is in [demo-script.md](demo-script.md), and all five skills are in [run-all-skills.md](run-all-skills.md).
+Install the skills with `setup.ps1` on Windows, or `setup.sh` on macOS, Linux, and Git Bash. The links point at this repo, so a later pull delivers updates. A step-by-step guide to all five skills is in [run-all-skills.md](run-all-skills.md).
 
 ## Decisions a person keeps
 
