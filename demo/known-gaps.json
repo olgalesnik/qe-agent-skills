@@ -1,0 +1,9 @@
+{
+  "note": "Gaps accepted for now. The CI gate fails only on gaps NOT listed here, so coverage can only go up. Remove an entry once it is fixed.",
+  "accepted": [
+    "no-test-case:REQ-CHAT-005",
+    "no-test-case:REQ-CHAT-006",
+    "automation-missing:TC-CHAT-004",
+    "critical-not-automated:REQ-CHAT-007"
+  ]
+}

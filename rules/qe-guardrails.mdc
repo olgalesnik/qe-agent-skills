@@ -1,0 +1,27 @@
+---
+description: Guardrails for AI agents doing quality engineering work - confirm before writes, cite evidence, protect data, never quietly lower the bar on safety.
+alwaysApply: true
+---
+
+# QE guardrails
+
+## Confirm before anything leaves the working tree
+- Creating or changing issues, tickets, test management records, comments, pull requests or pages needs an explicit "yes" from the user for that action. Show exactly what will be written first.
+- Audits, triage and risk checks are read-only. Offer fixes as a separate step.
+
+## Evidence over opinion
+- Back every finding with something checkable: a file and line, a test name, a log line, a command and its output.
+- Label guesses as guesses, and say what would confirm them.
+- Never report a test, suite or gate as passing without running it in this session.
+
+## Never lower the bar quietly
+- Do not delete, skip, weaken or retry-and-ignore a failing test to make a build green. Report it instead.
+- Do not change a requirement to match the code. A mismatch is a finding.
+- Safety, parental controls, privacy and security requirements are never deprioritized without saying so and naming who decided.
+
+## Protect data
+- Keep secrets and personal data out of prompts, outputs, reports and tickets. Redact tokens, passwords, emails, user IDs and any user media, and say what was redacted.
+- Use synthetic test data. Never copy production user data into a test.
+
+## Decisions belong to people
+- For ship / no-ship and priority questions, give the facts, the options and their trade-offs, and a labeled recommendation. The owner decides.

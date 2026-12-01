@@ -1,0 +1,14 @@
+{
+  "name": "qe-agent-skills",
+  "version": "1.0.0",
+  "description": "AI agent skills for quality engineering: requirements to tests, traceability audits, bug reports, CI failure triage, and release risk checks.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "audit": "node skills/traceability-audit/scripts/audit.mjs --root demo --out reports --baseline demo/known-gaps.json",
+    "audit:gate": "node skills/traceability-audit/scripts/audit.mjs --root demo --out reports --baseline demo/known-gaps.json --gate"
+  },
+  "engines": { "node": ">=18.18" },
+  "license": "MIT"
+}

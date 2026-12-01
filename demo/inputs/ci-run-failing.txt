@@ -1,0 +1,115 @@
+CI run #418  branch: feature/session-store  commit: 7c1e9a2  (last green: #415, commit 3b8d0f4)
+runner: ubuntu-latest  node: v22.11.0  started: 2026-11-28T17:02:11Z
+
+> qe-agent-skills@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: TC-CHAT-001: a user without an age check can neither send nor receive
+ok 1 - TC-CHAT-001: a user without an age check can neither send nor receive
+  ---
+  duration_ms: 0.8
+  ...
+# Subtest: TC-CHAT-002: under-9 chat follows parental consent
+ok 2 - TC-CHAT-002: under-9 chat follows parental consent
+  ---
+  duration_ms: 0.4
+  ...
+# Subtest: TC-CHAT-003: every bracket pair follows the adjacency rule (full matrix)
+not ok 3 - TC-CHAT-003: every bracket pair follows the adjacency rule (full matrix)
+  ---
+  duration_ms: 2.1
+  location: 'demo/test/chat-eligibility.test.js:24:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    16-17 -> 18-20
+    true !== false
+  code: 'ERR_ASSERTION'
+  expected: true
+  actual: false
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/qe-agent-skills/demo/test/chat-eligibility.test.js:31:14)
+  ...
+# Subtest: TC-CHAT-004: exact age boundaries put users in the right bracket
+not ok 4 - TC-CHAT-004: exact age boundaries put users in the right bracket
+  ---
+  duration_ms: 0.9
+  location: 'demo/test/chat-eligibility.test.js:38:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    ages 17 and 18 should be adjacent brackets
+    true !== false
+  code: 'ERR_ASSERTION'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/qe-agent-skills/demo/test/chat-eligibility.test.js:44:12)
+  ...
+# Subtest: TC-CHAT-008: corrected age 18 -> 17 can still message a 19-year-old
+not ok 5 - TC-CHAT-008: corrected age 18 -> 17 can still message a 19-year-old
+  ---
+  duration_ms: 0.7
+  location: 'demo/test/chat-eligibility.test.js:52:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    true !== false
+  code: 'ERR_ASSERTION'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/qe-agent-skills/demo/test/chat-eligibility.test.js:58:10)
+  ...
+# Subtest: session store: chat setting change reaches a second device within 60s
+not ok 6 - session store: chat setting change reaches a second device within 60s
+  ---
+  duration_ms: 60012.4
+  location: 'demo/test/session-sync.test.js:12:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 60000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: session store: revoked consent closes open chats
+not ok 7 - session store: revoked consent closes open chats
+  ---
+  duration_ms: 3.2
+  location: 'demo/test/session-sync.test.js:30:1'
+  failureType: 'hookFailed'
+  error: 'connect ECONNREFUSED 127.0.0.1:6379'
+  code: 'ECONNREFUSED'
+  stack: |-
+    TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    before (file:///home/runner/work/qe-agent-skills/demo/test/session-sync.test.js:8:20)
+  ...
+# Subtest: session store: corrected age applies on the next message
+not ok 8 - session store: corrected age applies on the next message
+  ---
+  duration_ms: 2.9
+  location: 'demo/test/session-sync.test.js:44:1'
+  failureType: 'hookFailed'
+  error: 'connect ECONNREFUSED 127.0.0.1:6379'
+  code: 'ECONNREFUSED'
+  ...
+# Subtest: session store: parent turns chat off on all devices
+not ok 9 - session store: parent turns chat off on all devices
+  ---
+  duration_ms: 3.0
+  location: 'demo/test/session-sync.test.js:58:1'
+  failureType: 'hookFailed'
+  error: 'connect ECONNREFUSED 127.0.0.1:6379'
+  code: 'ECONNREFUSED'
+  ...
+# Subtest: audit: a fully traced project has no gaps
+ok 10 - audit: a fully traced project has no gaps
+  ---
+  duration_ms: 4.1
+  ...
+1..10
+# tests 10
+# pass 3
+# fail 7
+
+Previous runs of "session store: chat setting change reaches a second device within 60s" on commit 7c1e9a2:
+  run #416  passed  (41.8s)
+  run #417  passed  (57.3s)
+  run #418  FAILED  (timeout 60.0s)
+
+git log --oneline 3b8d0f4..7c1e9a2
+7c1e9a2 Add Redis-backed session store and sync tests
+5f20c11 Refactor bracket table: max ages now exclusive
+3b8d0f4 Add age-correction tests
