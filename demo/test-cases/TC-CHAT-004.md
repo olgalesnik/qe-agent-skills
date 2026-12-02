@@ -11,4 +11,4 @@ automation: demo/test/chat-eligibility.test.js
 | # | Action | Expected |
 | --- | --- | --- |
 | 1 | Ages 8 and 9, 12 and 13, 15 and 16, 17 and 18, 20 and 21 | Each pair lands in two adjacent brackets |
-| 2 | Age 12 messages age 16 | Blocked, reason `brackets-not-adjacent` |
+| 2 | Age 12 messages age 16 | Blocked, reason `age-brackets-not-consecutive` |

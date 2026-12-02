@@ -24,7 +24,7 @@ export const REASON_TEXT = {
   ok: 'Chat is allowed',
   'age-check-required': 'An age check is required first',
   'parental-consent-required': 'A parent has to allow chat',
-  'brackets-not-adjacent': 'These ages are too far apart to chat',
+  'age-brackets-not-consecutive': 'These ages are too far apart to chat',
 };
 
 /**
@@ -42,6 +42,6 @@ export function canChat(sender, receiver) {
     }
   }
   const gap = Math.abs(bracketIndex(sender.age) - bracketIndex(receiver.age));
-  if (gap > 1) return { allowed: false, reason: 'brackets-not-adjacent' };
+  if (gap > 1) return { allowed: false, reason: 'age-brackets-not-consecutive' };
   return { allowed: true, reason: 'ok' };
 }
