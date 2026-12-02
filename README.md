@@ -52,7 +52,7 @@ Out of the box the audit reports:
 
 Ask the agent: *"Use requirement-to-tests on REQ-CHAT-005."* It proposes cases and waits for approval. Once approved, it writes the test case files and tests, runs them, and re-runs the audit. The gap is gone, and the report tells you to remove it from the baseline. [docs/run-all-skills.md](docs/run-all-skills.md) walks through all five skills with sample inputs in `demo/inputs/` and `demo/changes/`.
 
-Reset the demo with `git checkout -- demo && git clean -fd demo`.
+Reset the demo with `git checkout -- demo; git clean -fd demo`.
 
 ## How the traceability works
 
